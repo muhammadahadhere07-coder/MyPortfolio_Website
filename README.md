@@ -1,76 +1,98 @@
-<h2 align="center">
-  Portfolio Website - v2.0<br/>
-  <a href="https://soumyajit.vercel.app/" target="_blank">soumyajit.tech</a>
-</h2>
-<div align="center">
-  <img alt="Demo" src="./Images/readme-img1.png" />
-</div>
+# Muhammad Ahad — Portfolio
 
-<br/>
+A responsive React portfolio with Docker support and an automated GitHub Pages
+deployment workflow.
 
-<center>
+## Run locally with Node.js
 
-[![forthebadge](https://forthebadge.com/images/badges/built-with-love.svg)](https://forthebadge.com) &nbsp;
-[![forthebadge](https://forthebadge.com/images/badges/made-with-javascript.svg)](https://forthebadge.com) &nbsp;
-[![forthebadge](https://forthebadge.com/images/badges/open-source.svg)](https://forthebadge.com) &nbsp;
-![GitHub Repo stars](https://img.shields.io/github/stars/soumyajit4419/Portfolio?color=red&logo=github&style=for-the-badge) &nbsp;
-![GitHub forks](https://img.shields.io/github/forks/soumyajit4419/Portfolio?color=red&logo=github&style=for-the-badge)
+Requirements: Node.js and npm.
 
-</center>
+```sh
+npm ci
+npm start
+```
 
-<h3 align="center">
-    🔹
-    <a href="https://github.com/soumyajit4419/Portfolio/issues">Report Bug</a> &nbsp; &nbsp;
-    🔹
-    <a href="https://github.com/soumyajit4419/Portfolio/issues">Request Feature</a>
-</h3>
+Open [http://localhost:3000](http://localhost:3000).
 
-## TL;DR
+## Run locally with Docker on Ubuntu
 
-You can fork this repo to modify and make changes of your own. Please give me proper credit by linking back to [Soumyajit4419](https://github.com/soumyajit4419/Portfolio). Thanks!
+Install and start Docker Engine, then verify the service:
 
-## Built With
+```sh
+sudo apt update
+sudo apt install docker.io
+sudo systemctl enable --now docker
+docker --version
+sudo systemctl status docker --no-pager
+```
 
-My personal portfolio <a href="https://soumyajit.vercel.app/" target="_blank">soumyajit.tech</a> which features some of my github projects as well as my resume and technical skills.<br/>
+Build the image and run the portfolio:
 
-This project was built using these technologies.
+```sh
+sudo docker build -t muhammad-ahad-portfolio .
+sudo docker run --detach --name muhammad-ahad-portfolio --publish 8080:80 muhammad-ahad-portfolio
+sudo docker ps
+sudo docker images
+```
 
-- React.js
-- Node.js
-- Express.js
-- CSS3
-- VsCode
-- Vercel
+Open [http://localhost:8080](http://localhost:8080). Stop and remove the
+container when finished:
 
-## Features
+```sh
+sudo docker stop muhammad-ahad-portfolio
+sudo docker rm muhammad-ahad-portfolio
+```
 
-**📖 Multi-Page Layout**
+## Publish the source to your GitHub repository
 
-**🎨 Styled with React-Bootstrap and Css with easy to customize colors**
+Create an empty repository in your own GitHub account first. Check the
+configured remote before pushing; this checkout may have an upstream remote.
+Replace the example username below with your GitHub username:
 
-**📱 Fully Responsive**
+```sh
+git remote -v
+git remote set-url origin https://github.com/YOUR_GITHUB_USERNAME/muhammad-ahad-portfolio.git
+git branch -M main
+git add .
+git commit -m "Prepare portfolio for deployment"
+git push -u origin main
+```
 
-## Getting Started
+Do not push to a remote unless it points to your own repository.
 
-Clone down this repository. You will need `node.js` and `git` installed globally on your machine.
+## Deploy with GitHub Pages
 
-## 🛠 Installation and Setup Instructions
+The workflow in `.github/workflows/deploy-pages.yml` builds and deploys the
+site when you push to `main`. In your repository settings, open **Pages** and
+select **GitHub Actions** as the build and deployment source. After the
+workflow succeeds, GitHub Pages displays the public website URL in the
+repository's Pages settings and deployment summary.
 
-1. Installation: `npm install`
+## Assignment evidence checklist
 
-2. In the project directory, you can run: `npm start`
+Capture genuine screenshots in your Ubuntu environment for the submitted PDF:
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-The page will reload if you make edits.
+- Docker version and active service status.
+- Docker image build, image listing, and running container.
+- Portfolio open at `http://localhost:8080`.
+- Terminal Git commands and successful push to your own repository.
+- Repository contents, including the Docker and workflow files.
+- Successful GitHub Actions deployment and the public Pages URL.
+- Portfolio sections working at the public Pages URL.
+- Student name, student ID, section, and any required OS practical evidence.
 
-## Usage Instructions
+Do not include credentials, tokens, or private keys in screenshots or commits.
 
-Open the project folder and Navigate to `/src/components/`. <br/>
-You will find all the components used and you can edit your information accordingly.
+## Project checks
 
-### Show your support
+```sh
+npm run lint
+npm test -- --watchAll=false
+npm run build
+```
 
-Give a ⭐ if you like this website!
-
-<a href="https://www.buymeacoffee.com/soumyajit4419" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-violet.png" alt="Buy Me A Coffee" height= "60px" width= "217px" ></a>
+The contact form validates the visitor's details and prepares a message in
+their email application; it does not transmit or store form submissions.
+# MyPortfolio_Website
+# MyPortfolio_Website
+# MyPortfolio_Website
